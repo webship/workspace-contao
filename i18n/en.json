@@ -1,0 +1,10 @@
+[
+  "--install --add-users --test-content` from a sites folder (dev, test, sandboxes, demos),",
+  "\"` runs the site's console in it,",
+  "` says what the site is and lists its accounts; `--run \"",
+  "` sets up webship-js with the Contao step pack; `--run` runs the suite.",
+  "`bash cmd-contao-project.sh",
+  "`bash cmd-tools-contao-cli.sh",
+  "`bash cmd-tools-testing.sh",
+  "in a container like every other project (DDEV project type php, docroot public), at https://"
+]
