@@ -1,5 +1,9 @@
 # @webship.co/workspace-contao
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-contao) · [GitHub](https://github.com/webship/workspace-contao) · [Issues](https://github.com/webship/workspace-contao/issues) · [Changelog](https://github.com/webship/workspace-contao/blob/1.0.x/CHANGELOG.md) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/contao) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Contao for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that makes a real
 Contao site in a container from the Managed Edition (the long-term support line 5.7, or 6.0), with the test content
 of the step pack on request, a console tool for the sites it built, the default accounts of the back end and the
@@ -11,7 +15,7 @@ core draws (start, stop, launch, backup, clone, remove, tests) work on it unchan
 
 It is made from the reference platform plugin, `@webship.co/workspace-wordpress`.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -20,6 +24,8 @@ bash core/scripts/plugins.sh --activate contao --with-needs                     
 bash core/scripts/plugins.sh --install contao                                       # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure contao                                     # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require contao --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is idempotent.
 `--uninstall` removes what it placed; an AI item you edited stays.
@@ -88,6 +94,18 @@ DDEV has no project type for Contao, so the plugin keeps the shape of the refere
 
 The claim matters for the core's menus: from core 1.0.27 the Tests and Users menus give a project the test users of
 the plugin that claims it, so a `php` project this plugin built gets the Contao accounts, never another list.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Contao (the build makes them with its own tools).
+
+| User | Role in Contao | What they can do |
+| --- | --- | --- |
+| `administrator` | Administrator (back end) | Everything |
+| `editor` | back-end group Editors | Articles, news, events, files |
+| `member` | front-end member group Members | Member login, protected pages |
+
+Roles as Contao documents them: https://docs.contao.org/5.x/manual/en/user-management/users/
 
 ## The commands
 
